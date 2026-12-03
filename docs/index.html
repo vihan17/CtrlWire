@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CtrlWire — Turn your phone into an Xbox 360 controller</title>
+  <meta name="description" content="CtrlWire turns any modern browser into a wireless Xbox 360 gamepad for Windows. No phone app, no Bluetooth, no cloud. One-click installer, bundled ViGEmBus driver, LAN-only play.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="canonical" href="https://vihan17.github.io/CtrlWire/">
+  <link rel="icon" type="image/png" href="ctrlwire.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vihan17.github.io/CtrlWire/">
+  <meta property="og:title" content="CtrlWire — Your phone is the controller">
+  <meta property="og:description" content="A real Xbox 360 pad for Windows, controlled from your phone browser over Wi-Fi. No phone app. No Bluetooth. LAN-only.">
+  <meta property="og:image" content="https://vihan17.github.io/CtrlWire/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CtrlWire — Your phone is the controller">
+  <meta name="twitter:description" content="A real Xbox 360 pad for Windows, controlled from your phone browser over Wi-Fi. No phone app. No Bluetooth. LAN-only.">
+  <meta name="twitter:image" content="https://vihan17.github.io/CtrlWire/og.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CtrlWire",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "0.2.0",
+    "description": "Turn a phone browser into a wireless Xbox 360 controller for Windows over the local network.",
+    "downloadUrl": "https://github.com/vihan17/CtrlWire/releases/latest/download/CtrlWire-Setup.exe",
+    "codeRepository": "https://github.com/vihan17/CtrlWire",
+    "license": "https://github.com/vihan17/CtrlWire/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="page nav">
+      <a class="brand" href="#top" aria-label="CtrlWire home">
+        <img src="ctrlwire.png" alt="" width="34" height="34">
+        <span>CtrlWire</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="icon-link" href="https://github.com/vihan17/CtrlWire" target="_blank" rel="noopener" aria-label="CtrlWire on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        </a>
+        <a class="btn btn-small btn-primary" href="#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Phone → PC · Windows 10/11</p>
+        <h1>Your phone is the <span class="gradient-text">controller.</span></h1>
+        <p class="hero-sub">CtrlWire turns any modern browser into a wireless Xbox 360 gamepad for Windows. No phone app. No Bluetooth. No cloud. Just your Wi-Fi and a QR scan.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/vihan17/CtrlWire/releases/latest/download/CtrlWire-Setup.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/vihan17/CtrlWire/releases/latest/download/CtrlWire-win64.zip">Portable ZIP</a>
+        </div>
+
+        <p class="release-meta">
+          <span>v0.2.0</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>14 MB</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>Windows x64</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>MIT licensed</span>
+        </p>
+
+        <ul class="chip-list" aria-label="Highlights">
+          <li>ViGEmBus bundled</li>
+          <li>LAN only</li>
+          <li>No account</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="CtrlWire controller preview">
+        <div class="orb orb-a" aria-hidden="true"></div>
+        <div class="orb orb-b" aria-hidden="true"></div>
+
+        <div class="phone-shell">
+          <div class="phone-camera" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <img src="controller.png" alt="CtrlWire phone controller with dual sticks, D-pad and Xbox buttons" width="1688" height="780" decoding="async">
+          </div>
+        </div>
+
+        <div class="float-card float-card-top"><span class="status-dot" aria-hidden="true"></span> Xbox 360 / XInput</div>
+        <div class="float-card float-card-bottom">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5a12 12 0 0 1 16 0M7 12.7a8 8 0 0 1 10 0M10 15.9a4 4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>
+          Browser-only phone
+        </div>
+      </div>
+    </section>
+
+    <section class="page stats" aria-label="CtrlWire at a glance">
+      <div class="stat">
+        <strong>1 click</strong>
+        <span>Installer handles the driver, firewall, and shortcuts.</span>
+      </div>
+      <div class="stat">
+        <strong>0 apps</strong>
+        <span>The phone controller is just a web page.</span>
+      </div>
+      <div class="stat">
+        <strong>100% local</strong>
+        <span>No cloud relay. No account. No telemetry.</span>
+      </div>
+    </section>
+
+    <section class="page section" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Setup in three steps</p>
+        <h2 id="how-title">From browser to gamepad.</h2>
+        <p class="lede">No terminal. No Python. No manual driver hunt. Install once on the PC, scan the code, and play.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-top">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2h14v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="step-number">01</span>
+          </div>
+          <h3>Install on Windows</h3>
+          <p>Run <code>Setup.exe</code>. It installs CtrlWire, bundles ViGEmBus, opens the LAN firewall rule, and creates your shortcuts.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-top">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="step-number">02</span>
+          </div>
+          <h3>Scan the QR</h3>
+          <p>Open CtrlWire on your PC and scan the pairing code with your phone camera. Both devices need to be on the same Wi-Fi or LAN.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-top">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-1l-2-3H10l-2 3H7a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11v4M6 13h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg>
+            </span>
+            <span class="step-number">03</span>
+          </div>
+          <h3>Play</h3>
+          <p>Your phone becomes a real Xbox 360 controller in any XInput game. Landscape mode gives you the full layout with dual sticks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Built for local play</p>
+        <h2 id="features-title">Everything you need. Nothing you don’t.</h2>
+        <p class="lede">A focused Windows utility that makes the phone you already own feel like a console controller.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-1l-2-3H10l-2 3H7a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11v4M6 13h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg>
+          </span>
+          <h3>Real Xbox 360 pad</h3>
+          <p>Games see a native XInput controller through ViGEmBus — not a keyboard remapper or a wrapper.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="18.3" r="0.9" fill="currentColor"/></svg>
+          </span>
+          <h3>Browser-only phone</h3>
+          <p>No App Store, no APK, no account. Open the link, keep the tab awake, and the controller is ready.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7 12.7a8 8 0 0 1 10 0M10 15.9a4 4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>
+          </span>
+          <h3>Wi-Fi, not Bluetooth</h3>
+          <p>Use your local network and leave Bluetooth free for headphones. Low latency on a normal home Wi-Fi setup.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2h14v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>One-click setup</h3>
+          <p>The installer handles ViGEmBus, the firewall rule, Start Menu entries, and a desktop shortcut.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          <h3>Editable layout</h3>
+          <p>Move the sticks, D-pad, buttons, and triggers to fit your hands. Your layout is saved in the browser.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Local by design</h3>
+          <p>No cloud relay, no account, no telemetry. Controller traffic stays on your network. Never forward port 8090.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section showcase" aria-labelledby="showcase-title">
+      <div class="showcase-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> The layout</p>
+        <h2 id="showcase-title">Console controls. Browser layout.</h2>
+        <p class="lede">Dual sticks, D-pad, bumpers, triggers, and A/B/X/Y — arranged for landscape play. The page adapts to portrait too when you need a quick session.</p>
+
+        <ul class="check-list">
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Works with any game that supports XInput</li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Layout editor built into the phone page</li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> No phone app to install or update</li>
+        </ul>
+
+        <div class="compat-row" aria-label="Works with">
+          <span class="compat-pill">Steam</span>
+          <span class="compat-pill">Epic Games</span>
+          <span class="compat-pill">Game Pass</span>
+          <span class="compat-pill">GOG</span>
+          <span class="compat-pill">Emulators</span>
+        </div>
+      </div>
+
+      <figure class="browser-frame">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="browser-dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">ctrlwire.local / pad</span>
+          <span class="browser-live"><span class="status-dot"></span> live</span>
+        </div>
+        <img src="controller.png" alt="Landscape CtrlWire controller running in a phone browser" width="1688" height="780" loading="lazy" decoding="async">
+        <figcaption>Landscape controller · 844 × 390 preview</figcaption>
+      </figure>
+    </section>
+
+    <section class="page section" id="requirements" aria-labelledby="requirements-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Before you install</p>
+        <h2 id="requirements-title">Small setup. Clear rules.</h2>
+        <p class="lede">CtrlWire is designed for a trusted local network. Here is exactly what it needs and what it will not do.</p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>What you need</h3>
+          <ul class="req-list">
+            <li>
+              <span class="req-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></span>
+              <span><strong>Windows 10 or 11</strong><small>64-bit PC or laptop.</small></span>
+            </li>
+            <li>
+              <span class="req-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span><strong>A phone or tablet</strong><small>Any modern browser: Safari, Chrome, or Edge.</small></span>
+            </li>
+            <li>
+              <span class="req-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7 12.7a8 8 0 0 1 10 0M10 15.9a4 4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg></span>
+              <span><strong>Same Wi-Fi or LAN</strong><small>Both devices need to see each other on the local network.</small></span>
+            </li>
+            <li>
+              <span class="req-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span><strong>Admin rights, once</strong><small>For ViGEmBus and the Windows Firewall rule.</small></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="note-stack">
+          <div class="note-card">
+            <h3>Private by default</h3>
+            <p>CtrlWire binds to your LAN and asks Windows Firewall for a local rule. It is not a relay and it does not need a cloud account. Do not expose port 8090 to the public internet.</p>
+          </div>
+          <div class="note-card">
+            <h3>Driver included</h3>
+            <p>The installer can install ViGEmBus if it is not already present. No separate download or driver hunt.</p>
+          </div>
+          <div class="note-card note-warn">
+            <h3>Unsigned build</h3>
+            <p>Windows SmartScreen may warn because v0.2.0 is not code-signed. Verify the SHA-256 hashes below and build from source if you prefer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> FAQ</p>
+        <h2 id="faq-title">The short answers.</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Do I need to install an app on my phone?</summary>
+          <p>No. The phone side is a browser page served by the PC. Open the QR link, keep the tab awake, and use the controller. No App Store, APK, or account.</p>
+        </details>
+        <details>
+          <summary>Does it work over Bluetooth?</summary>
+          <p>No. CtrlWire uses your local Wi-Fi or LAN. That keeps Bluetooth free for headphones and avoids the pairing dance.</p>
+        </details>
+        <details>
+          <summary>Which games work?</summary>
+          <p>Any Windows game that supports XInput and sees an Xbox 360 controller. That includes most modern Steam, Epic, GOG, Game Pass, and emulator titles. Games that only support DirectInput may need a separate mapping tool.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. CtrlWire is open source under the MIT license. The code is on GitHub. ViGEmBus is a separate open-source project bundled by the installer.</p>
+        </details>
+        <details>
+          <summary>Why does SmartScreen warn me?</summary>
+          <p>The v0.2.0 installer is not code-signed yet, so Windows may show “Unknown publisher.” Verify the installer SHA-256 against the value on this page before running it.</p>
+        </details>
+        <details>
+          <summary>Can I use it over the internet?</summary>
+          <p>No. CtrlWire is designed for a trusted local network. Do not port-forward 8090 or expose the PC directly to the public internet.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="page section" id="download" aria-labelledby="download-title">
+      <div class="download-panel">
+        <div class="download-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Get CtrlWire</p>
+          <h2 id="download-title">Plug in once. Play anywhere on your LAN.</h2>
+          <p class="lede">Download the Windows installer for the normal one-click setup. The portable ZIP is there if you prefer to keep the app in a folder.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/vihan17/CtrlWire/releases/latest/download/CtrlWire-Setup.exe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+              Download Setup.exe
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/vihan17/CtrlWire/releases/latest">Release notes</a>
+          </div>
+
+          <p class="download-note">Windows 10/11 x64 · No account · LAN only · MIT licensed</p>
+        </div>
+
+        <div class="release-card">
+          <div class="release-head">
+            <span class="release-label">Latest release</span>
+            <strong>v0.2.0</strong>
+          </div>
+          <div class="file-row">
+            <span>CtrlWire-Setup.exe</span>
+            <span>14 MB</span>
+          </div>
+          <div class="file-row">
+            <span>CtrlWire-win64.zip</span>
+            <span>18 MB</span>
+          </div>
+          <details class="hash-details">
+            <summary>SHA-256 checksums</summary>
+            <p class="hash-label">Setup.exe</p>
+            <code>1f99944aa739d46e762835320ed8999355b6d00b44916adad32afee4790bb806</code>
+            <p class="hash-label">win64.zip</p>
+            <code>7ee6694a601426c2ed9596df9923ecafe4dfb27b847042906687b029d9f7a926</code>
+          </details>
+          <p class="tiny-note">The installer is unsigned. Verify the hash and use the source if you want to build it yourself.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="CtrlWire home">
+          <img src="ctrlwire.png" alt="" width="30" height="30">
+          <span>CtrlWire</span>
+        </a>
+        <p>A real Xbox 360 pad for Windows, controlled from the phone in your pocket.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/vihan17/CtrlWire" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/vihan17/CtrlWire/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/vihan17/CtrlWire/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+        <a href="https://github.com/nefarius/ViGEmBus" target="_blank" rel="noopener">ViGEmBus</a>
+      </nav>
+    </div>
+
+    <div class="page footer-bottom">
+      <p>© 2026 CtrlWire. MIT licensed.</p>
+      <p class="disclaimer">Xbox is a trademark of Microsoft Corporation. CtrlWire is not affiliated with Microsoft. ViGEmBus is a separate open-source project. Use CtrlWire only on networks you trust.</p>
+    </div>
+  </footer>
+</body>
+</html>

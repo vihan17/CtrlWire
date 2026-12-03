@@ -2,6 +2,8 @@
 
 Phone → PC gamepad over Wi-Fi. No Bluetooth, no phone app, no cable.
 
+**Website / download:** [vihan17.github.io/CtrlWire](https://vihan17.github.io/CtrlWire/)
+
 Your phone opens a local web page with dual sticks, D-pad, face buttons and
 shoulder triggers. The PC turns those touches into a virtual Xbox 360
 controller that any PC game can use — exactly like plugging in a gamepad, but
