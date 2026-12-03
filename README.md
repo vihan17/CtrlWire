@@ -1,4 +1,4 @@
-# PocketPad
+# CtrlWire
 
 Phone → PC gamepad over Wi-Fi. No Bluetooth, no phone app, no cable.
 
@@ -9,16 +9,17 @@ the gamepad is your phone. Bluetooth stays free for music.
 
 ## Windows app (recommended)
 
-The easiest way to run PocketPad is the one-click Windows installer.
+The easiest way to run CtrlWire is the one-click Windows installer.
 
 ### One-click installer
 
-1. Run `PocketPad-Setup.exe` from the Releases page, or use
-   `release\PocketPad-Setup.exe` after building locally.
-2. Follow the wizard. It installs to `D:\PocketPadApp` by default (separate
-   from the source checkout), adds Start Menu and desktop shortcuts, opens the
-   phone port in Windows Firewall, and can install the bundled ViGEmBus driver.
-3. Launch PocketPad from the Start Menu or desktop shortcut.
+1. Run `CtrlWire-Setup.exe` from the Releases page, or use
+   `release\CtrlWire-Setup.exe` after building locally.
+2. Follow the wizard. It installs to `D:\CtrlWireApp` when a `D:` drive is
+   available, otherwise to `C:\Program Files\CtrlWire`; it adds Start Menu and
+   desktop shortcuts, opens the phone port in Windows Firewall, and can install
+   the bundled ViGEmBus driver.
+3. Launch CtrlWire from the Start Menu or desktop shortcut.
 
 The installer is not code-signed yet, so Windows SmartScreen may show
 "Windows protected your PC". Choose **More info** > **Run anyway** only if
@@ -28,10 +29,10 @@ you downloaded it from this project's release page.
 
 The portable build is still available if you prefer not to install:
 
-1. Download `PocketPad-win64.zip` from the Releases page, or use
-   `release\PocketPad-win64.zip` after building locally.
-2. Extract the `PocketPad` folder somewhere on your PC.
-3. Double-click `PocketPad.exe`.
+1. Download `CtrlWire-win64.zip` from the Releases page, or use
+   `release\CtrlWire-win64.zip` after building locally.
+2. Extract the `CtrlWire` folder somewhere on your PC.
+3. Double-click `CtrlWire.exe`.
 4. The launcher shows a QR code, the phone URL, and a **live/demo** status.
    - If it says **Demo mode**, click **Install ViGEmBus**, finish the driver
      setup, then click **Restart server**. A reboot may be required once.
@@ -53,16 +54,15 @@ closing it stops the controller server.
 | Allow phone (firewall) | Adds a private-network firewall rule for the phone port |
 | Install ViGEmBus | Runs the bundled virtual-controller driver installer |
 | Restart server | Re-detects the driver and refreshes the phone URL |
-| Open log | Opens `PocketPad.log` next to the app |
+| Open log | Opens `CtrlWire.log` next to the app |
 | Copy | Copies the phone URL to the clipboard |
 
-PocketPad is intended for a trusted home or office LAN. Do not expose the
+CtrlWire is intended for a trusted home or office LAN. Do not expose the
 server port to the public internet.
 
 ## Development setup
 
-The current development checkout is on `D:\pocketpad`; the commands below use
-`<project>` as a placeholder so they work anywhere.
+The commands below use `<project>` as a placeholder for this checkout.
 
 ```powershell
 cd <project>
@@ -79,8 +79,8 @@ powershell -ExecutionPolicy Bypass -File tools\build_app.ps1
 
 The build writes:
 
-- `dist\PocketPad\PocketPad.exe` — runnable onedir build
-- `release\PocketPad-win64.zip` — portable release archive
+- `dist\CtrlWire\CtrlWire.exe` — runnable onedir build
+- `release\CtrlWire-win64.zip` — portable release archive
 
 To build the one-click installer, install Inno Setup and run:
 
@@ -88,10 +88,10 @@ To build the one-click installer, install Inno Setup and run:
 powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 ```
 
-The installer build reuses `dist\PocketPad`, so build the app first. By
+The installer build reuses `dist\CtrlWire`, so build the app first. By
 default the compiler is expected at `D:\tools\InnoSetup\ISCC.exe`; pass
 `-ISCC <path>` to use another location. The result is
-`release\PocketPad-Setup.exe`.
+`release\CtrlWire-Setup.exe`.
 
 ### Run from source
 
@@ -118,13 +118,13 @@ The console prints the phone URL and the PC page:
 - Phone: `http://<your-lan-ip>:8090/pad`
 
 The launcher starts the server on port `8090` by default. Set
-`POCKETPAD_PORT` to use another port.
+`CTRLWIRE_PORT` to use another port.
 
 ### Driver setup for development
 
 The packaged app can install ViGEmBus for you. For a source checkout, install
 the signed open-source driver from
-<https://github.com/nefarius/ViGEmBus/releases>. Without it PocketPad still
+<https://github.com/nefarius/ViGEmBus/releases>. Without it CtrlWire still
 runs, but only in dry-run mode (inputs received, nothing sent to games).
 
 ## Project layout
@@ -139,8 +139,8 @@ web/pad.js          touch handling, 60 Hz input sender, reconnect logic
 web/pairing.html    PC landing page with QR code and status
 tools/build_app.ps1 PyInstaller build + portable zip
 tools/build_installer.ps1 Inno Setup installer build
-tools/PocketPad.iss Inno Setup installer definition
-tools/make_icon.py  generates assets/pocketpad.ico
+tools/CtrlWire.iss Inno Setup installer definition
+tools/make_icon.py  generates assets/ctrlwire.ico
 tools/simulate.py   test client that sends input without a phone
 tools/ui_check.py   Playwright layout-editor test
 run.ps1             starts the source server with the project venv
@@ -197,7 +197,7 @@ pauses input so you don't feed the game while rearranging.
 - **Lag.** Prefer 5 GHz Wi-Fi, keep the phone close to the router. USB/ADB
   mode is on the roadmap for near-zero latency.
 - **Need details.** Click **Open log** in the launcher; the log sits next to
-  `PocketPad.exe`.
+  `CtrlWire.exe`.
 
 ## Roadmap
 
@@ -216,8 +216,8 @@ server on a separate port, so it never touches the real pad:
 
 ```powershell
 $env:PLAYWRIGHT_BROWSERS_PATH='<project>\.ms-playwright'
-$env:POCKETPAD_PORT='8091'
-$env:POCKETPAD_FORCE_DRY='1'
+$env:CTRLWIRE_PORT='8091'
+$env:CTRLWIRE_FORCE_DRY='1'
 .\.venv\Scripts\python.exe server\app.py   # separate terminal
 .\.venv\Scripts\python.exe tools\ui_check.py
 ```

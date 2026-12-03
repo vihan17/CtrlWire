@@ -1,6 +1,6 @@
-"""PocketPad desktop launcher.
+"""CtrlWire desktop launcher.
 
-Double-click PocketPad.exe to start the local controller server and show a
+Double-click CtrlWire.exe to start the local controller server and show a
 pairing window. The actual server runs in a child process so the window stays
 responsive and closing the window stops the controller cleanly.
 """
@@ -17,33 +17,33 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-APP_NAME = "PocketPad"
+APP_NAME = "CtrlWire"
 FROZEN = getattr(sys, "frozen", False)
 ROOT = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parent
 RESOURCE = Path(getattr(sys, "_MEIPASS", ROOT))
 ASSETS = RESOURCE / "assets"
-PORT = int(os.environ.get("POCKETPAD_PORT", "8090"))
+PORT = int(os.environ.get("CTRLWIRE_PORT", "8090"))
 BASE_URL = f"http://127.0.0.1:{PORT}"
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-RULE_NAME = f"PocketPad_{PORT}"
+RULE_NAME = f"CtrlWire_{PORT}"
 
 
 def _log_path() -> Path:
-    candidate = ROOT / "PocketPad.log"
+    candidate = ROOT / "CtrlWire.log"
     try:
         candidate.parent.mkdir(parents=True, exist_ok=True)
         with candidate.open("a", encoding="utf-8"):
             pass
         return candidate
     except OSError:
-        fallback = Path(os.environ.get("LOCALAPPDATA", str(ROOT))) / "PocketPad"
+        fallback = Path(os.environ.get("LOCALAPPDATA", str(ROOT))) / "CtrlWire"
         fallback.mkdir(parents=True, exist_ok=True)
-        return fallback / "PocketPad.log"
+        return fallback / "CtrlWire.log"
 
 
 def run_server() -> None:
     """Child-process entrypoint: run only the aiohttp server."""
-    os.environ.setdefault("POCKETPAD_PORT", str(PORT))
+    os.environ.setdefault("CTRLWIRE_PORT", str(PORT))
     import asyncio
 
     from server.app import main
@@ -89,7 +89,7 @@ AMBER = "#fbbf24"
 RED = "#f87171"
 
 
-class PocketPadApp:
+class CtrlWireApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.proc: subprocess.Popen | None = None
@@ -107,12 +107,12 @@ class PocketPadApp:
 
     # ------------------------------------------------------------------ UI
     def _build_ui(self) -> None:
-        self.root.title("PocketPad — phone gamepad")
+        self.root.title("CtrlWire — phone gamepad")
         self.root.configure(bg=BG)
         self.root.geometry("560x680")
         self.root.resizable(False, False)
         try:
-            icon = ASSETS / "pocketpad.ico"
+            icon = ASSETS / "ctrlwire.ico"
             if icon.exists():
                 self.root.iconbitmap(str(icon))
         except Exception:
@@ -123,7 +123,7 @@ class PocketPadApp:
         header.pack(fill="x", padx=24, pady=(16, 6))
         tk.Label(
             header,
-            text="POCKETPAD",
+            text="CTRLWIRE",
             bg=BG,
             fg=INK,
             font=("Segoe UI", 24, "bold"),
@@ -263,7 +263,7 @@ class PocketPadApp:
         self.log_handle.write(f"\n--- {time.strftime('%Y-%m-%d %H:%M:%S')} starting ---\n")
         self.log_handle.flush()
         env = os.environ.copy()
-        env["POCKETPAD_PORT"] = str(PORT)
+        env["CTRLWIRE_PORT"] = str(PORT)
         if FROZEN:
             cmd = [sys.executable, "--server"]
         else:
@@ -439,7 +439,7 @@ class PocketPadApp:
             messagebox.showinfo(
                 APP_NAME,
                 "Finish the ViGEmBus setup, then click Restart server.\n\n"
-                "PocketPad will switch from demo mode to live mode.",
+                "CtrlWire will switch from demo mode to live mode.",
             )
             return
 
@@ -447,7 +447,7 @@ class PocketPadApp:
         messagebox.showinfo(
             APP_NAME,
             "Install ViGEmBus, then click Restart server.\n\n"
-            "PocketPad will switch from demo mode to live mode.",
+            "CtrlWire will switch from demo mode to live mode.",
         )
 
     def open_log(self) -> None:
@@ -460,7 +460,7 @@ class PocketPadApp:
     def _check_firewall(self) -> bool:
         exe = str(Path(sys.executable).resolve()).lower()
         try:
-            for name in (RULE_NAME, "pocketpad", "PocketPad"):
+            for name in (RULE_NAME, "ctrlwire", "CtrlWire"):
                 result = subprocess.run(
                     [
                         "netsh",
@@ -514,14 +514,14 @@ class PocketPadApp:
         if not self.firewall_ok:
             messagebox.showinfo(
                 APP_NAME,
-                "The firewall rule wasn't added. You can still allow PocketPad "
+                "The firewall rule wasn't added. You can still allow CtrlWire "
                 "when Windows asks, or set the Wi-Fi network to Private.",
             )
 
     # --------------------------------------------------------------- close
     def on_close(self) -> None:
         if self.clients:
-            if not messagebox.askyesno(APP_NAME, "A phone is connected. Stop PocketPad?"):
+            if not messagebox.askyesno(APP_NAME, "A phone is connected. Stop CtrlWire?"):
                 return
         self.stop_server()
         self.root.destroy()
@@ -530,7 +530,7 @@ class PocketPadApp:
 def main() -> None:
     enable_dpi_awareness()
     root = tk.Tk()
-    PocketPadApp(root)
+    CtrlWireApp(root)
     root.mainloop()
 
 

@@ -1,4 +1,4 @@
-"""Send a quick input sequence to a running PocketPad server."""
+"""Send a quick input sequence to a running CtrlWire server."""
 
 import asyncio
 import math

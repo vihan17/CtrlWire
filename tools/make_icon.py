@@ -1,4 +1,4 @@
-"""Generate the PocketPad app icon (PNG + multi-size ICO)."""
+"""Generate the CtrlWire app icon (PNG + multi-size ICO)."""
 
 from pathlib import Path
 
@@ -21,7 +21,7 @@ draw.rounded_rectangle(
     width=10,
 )
 
-# Cyan + violet pads, matching the PocketPad palette.
+# Cyan + violet pads, matching the CtrlWire palette.
 draw.ellipse((188, 330, 508, 650), fill=(34, 211, 238, 255))
 draw.ellipse((516, 330, 836, 650), fill=(192, 132, 252, 255))
 
@@ -30,9 +30,9 @@ draw.ellipse((276, 406, 348, 478), fill=(255, 255, 255, 70))
 draw.ellipse((604, 406, 676, 478), fill=(255, 255, 255, 70))
 
 icon = image.resize((256, 256), Image.Resampling.LANCZOS)
-icon.save(ASSETS / "pocketpad.png")
+icon.save(ASSETS / "ctrlwire.png")
 icon.save(
-    ASSETS / "pocketpad.ico",
+    ASSETS / "ctrlwire.ico",
     sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
 )
-print(f"Wrote {ASSETS / 'pocketpad.ico'}")
+print(f"Wrote {ASSETS / 'ctrlwire.ico'}")

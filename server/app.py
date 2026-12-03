@@ -1,4 +1,4 @@
-"""PocketPad server: serves the phone touch UI and bridges input to a gamepad."""
+"""CtrlWire server: serves the phone touch UI and bridges input to a gamepad."""
 
 from __future__ import annotations
 
@@ -18,9 +18,9 @@ except ImportError:  # running `python server/app.py` directly
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-PORT = int(os.environ.get("POCKETPAD_PORT", os.environ.get("PORT", "8090")))
+PORT = int(os.environ.get("CTRLWIRE_PORT", os.environ.get("PORT", "8090")))
 
-sink = GamepadSink(force_dry=os.environ.get("POCKETPAD_FORCE_DRY") == "1")
+sink = GamepadSink(force_dry=os.environ.get("CTRLWIRE_FORCE_DRY") == "1")
 clients = set()
 
 try:
@@ -138,7 +138,7 @@ async def main():
 
     urls = [f"http://{ip}:{PORT}/pad" for ip in local_ips()]
     print()
-    print("  POCKETPAD")
+    print("  CTRLWIRE")
     print(f"  mode: {sink.mode} ({sink.detail})")
     print(f"  PC:    http://127.0.0.1:{PORT}/")
     for url in urls:

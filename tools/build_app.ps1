@@ -26,8 +26,8 @@ foreach ($required in @($clientX64, $clientX86, $driverMsi)) {
     if (-not (Test-Path $required)) { throw "Missing vgamepad asset: $required" }
 }
 
-Write-Host "Building PocketPad.exe..."
-foreach ($dir in @("build", "dist")) {
+Write-Host "Building CtrlWire.exe..."
+foreach ($dir in @("build", "dist\CtrlWire")) {
     $path = Join-Path $root $dir
     if (Test-Path $path) { Remove-Item $path -Recurse -Force }
 }
@@ -36,8 +36,8 @@ foreach ($dir in @("build", "dist")) {
     --noconfirm `
     --clean `
     --windowed `
-    --name PocketPad `
-    --icon (Join-Path $root "assets\pocketpad.ico") `
+    --name CtrlWire `
+    --icon (Join-Path $root "assets\ctrlwire.ico") `
     --add-data "$root\web;web" `
     --add-data "$root\assets;assets" `
     --add-binary "$clientX64;vgamepad\win\vigem\client\x64" `
@@ -56,33 +56,33 @@ $release = Join-Path $root "release"
 New-Item -ItemType Directory -Force -Path $release | Out-Null
 
 $quickStart = @"
-PocketPad - quick start
+CtrlWire - quick start
 =======================
 
-1. Extract the PocketPad folder somewhere on this PC.
-2. Double-click PocketPad.exe.
+1. Extract the CtrlWire folder somewhere on this PC.
+2. Double-click CtrlWire.exe.
 3. If the window says "Demo mode", click "Install ViGEmBus", install the
    driver, then click "Restart server". A reboot may be required once.
 4. Connect your phone to the same Wi-Fi as this PC.
-5. Scan the QR code in the PocketPad window with your phone camera.
+5. Scan the QR code in the CtrlWire window with your phone camera.
 6. Tap the pad, then use "Edit layout" to move or resize controls.
 
 Troubleshooting
 ---------------
 - Phone cannot open the page: click "Allow phone (firewall)" and approve
   the Windows admin prompt. Use a trusted home/hotspot network.
-- Controller shows in demo mode: install ViGEmBus, then restart PocketPad.
+- Controller shows in demo mode: install ViGEmBus, then restart CtrlWire.
 - Test the virtual pad with the "Test controller" button (joy.cpl).
-- Logs are written to PocketPad.log next to PocketPad.exe.
+- Logs are written to CtrlWire.log next to CtrlWire.exe.
 
-PocketPad is intended for a trusted home/office LAN. Do not expose the
+CtrlWire is intended for a trusted home/office LAN. Do not expose the
 server port to the public internet.
 "@
-Set-Content -Path (Join-Path $root "dist\PocketPad\QUICKSTART.txt") -Value $quickStart -Encoding UTF8
+Set-Content -Path (Join-Path $root "dist\CtrlWire\QUICKSTART.txt") -Value $quickStart -Encoding UTF8
 
-$zip = Join-Path $release "PocketPad-win64.zip"
+$zip = Join-Path $release "CtrlWire-win64.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
-Compress-Archive -Path (Join-Path $root "dist\PocketPad") -DestinationPath $zip
+Compress-Archive -Path (Join-Path $root "dist\CtrlWire") -DestinationPath $zip
 Write-Host ""
 Write-Host "Built: $zip"
-Write-Host "Run:   $(Join-Path $root 'dist\PocketPad\PocketPad.exe')"
+Write-Host "Run:   $(Join-Path $root 'dist\CtrlWire\CtrlWire.exe')"

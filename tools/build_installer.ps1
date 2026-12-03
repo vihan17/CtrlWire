@@ -5,10 +5,10 @@ param(
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
-$iss = Join-Path $PSScriptRoot "PocketPad.iss"
-$app = Join-Path $root "dist\PocketPad\PocketPad.exe"
+$iss = Join-Path $PSScriptRoot "CtrlWire.iss"
+$app = Join-Path $root "dist\CtrlWire\CtrlWire.exe"
 $release = Join-Path $root "release"
-$setup = Join-Path $release "PocketPad-Setup.exe"
+$setup = Join-Path $release "CtrlWire-Setup.exe"
 
 if (-not (Test-Path $ISCC)) {
     $fallbacks = @(
@@ -34,7 +34,7 @@ if (-not (Test-Path $iss)) {
 
 New-Item -ItemType Directory -Force -Path $release | Out-Null
 
-Write-Host "Building PocketPad installer from the packaged app..."
+Write-Host "Building CtrlWire installer from the packaged app..."
 Write-Host "  Compiler: $ISCC"
 Write-Host "  App:      $app"
 
@@ -51,4 +51,4 @@ $item = Get-Item $setup
 Write-Host ""
 Write-Host "Built: $($item.FullName)"
 Write-Host ("Size:  {0:N1} MB" -f ($item.Length / 1MB))
-Write-Host "The live PocketPad app was not stopped or rebuilt."
+Write-Host "The live app was not stopped or rebuilt."

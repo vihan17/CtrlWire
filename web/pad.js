@@ -7,7 +7,7 @@
   const editor = document.getElementById("editor");
   const sizeLabel = document.getElementById("size-label");
 
-  const LAYOUT_KEY = "pocketpad.layout.v1";
+  const LAYOUT_KEY = "ctrlwire.layout.v1";
   let editing = false;
   let uiScale = 1;
   const offsets = {

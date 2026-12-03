@@ -1,9 +1,9 @@
-"""Headless UI check for the PocketPad layout editor.
+"""Headless UI check for the CtrlWire layout editor.
 
 Runs against a dry-run server so it never touches a real gamepad:
 
-    $env:POCKETPAD_PORT='8091'
-    $env:POCKETPAD_FORCE_DRY='1'
+    $env:CTRLWIRE_PORT='8091'
+    $env:CTRLWIRE_FORCE_DRY='1'
     python server/app.py
 
 Then:
@@ -18,9 +18,9 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 
-BASE = os.environ.get("POCKETPAD_TEST_URL", "http://127.0.0.1:8091")
+BASE = os.environ.get("CTRLWIRE_TEST_URL", "http://127.0.0.1:8091")
 OUT = Path(__file__).resolve().parent.parent / ".tmp"
-LAYOUT_KEY = "pocketpad.layout.v1"
+LAYOUT_KEY = "ctrlwire.layout.v1"
 
 
 async def drag(page, locator, dx, dy):
