@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<title>PocketPad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2305060a'/%3E%3Ccircle%20cx='21'%20cy='32'%20r='8'%20fill='%2322d3ee'/%3E%3Ccircle%20cx='43'%20cy='32'%20r='8'%20fill='%23c084fc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/pad.css">
+</head>
+<body>
+  <main id="surface" aria-label="PocketPad touch controller">
+    <div id="status" class="status">connecting…</div>
+
+    <div class="shoulder-row">
+      <div class="shoulder left">
+        <button class="btn shoulder-btn" data-btn="lb">LB</button>
+        <button class="btn shoulder-btn" data-btn="lt">LT</button>
+      </div>
+      <div class="shoulder center">
+        <button class="btn mini" data-btn="back" aria-label="Back">⧉</button>
+        <button class="btn mini" data-btn="start" aria-label="Start">☰</button>
+        <button id="fs" class="btn mini" aria-label="Fullscreen">⛶</button>
+        <button id="edit-toggle" class="btn mini" aria-label="Edit layout" title="Edit layout">⚙</button>
+      </div>
+      <div class="shoulder right">
+        <button class="btn shoulder-btn" data-btn="rt">RT</button>
+        <button class="btn shoulder-btn" data-btn="rb">RB</button>
+      </div>
+    </div>
+
+    <div class="dpad" aria-label="D-pad">
+      <button class="btn dpad-btn up" data-btn="dup" aria-label="Up">▲</button>
+      <button class="btn dpad-btn left" data-btn="dleft" aria-label="Left">◀</button>
+      <button class="btn dpad-btn right" data-btn="dright" aria-label="Right">▶</button>
+      <button class="btn dpad-btn down" data-btn="ddown" aria-label="Down">▼</button>
+    </div>
+
+    <div class="face" aria-label="Face buttons">
+      <button class="btn face-btn y" data-btn="y">Y</button>
+      <button class="btn face-btn x" data-btn="x">X</button>
+      <button class="btn face-btn b" data-btn="b">B</button>
+      <button class="btn face-btn a" data-btn="a">A</button>
+    </div>
+
+    <div class="zone left" id="zone-left">
+      <div class="stick" aria-hidden="true">
+        <div class="nub"></div>
+        <div class="stick-grip" aria-hidden="true">⤢</div>
+      </div>
+    </div>
+    <div class="zone right" id="zone-right">
+      <div class="stick" aria-hidden="true">
+        <div class="nub"></div>
+        <div class="stick-grip" aria-hidden="true">⤢</div>
+      </div>
+    </div>
+  </main>
+
+  <div id="editor" class="editor" hidden>
+    <span class="editor-label">drag to move</span>
+    <button id="size-down" class="editor-btn" type="button" aria-label="Smaller controls">−</button>
+    <span id="size-label">100%</span>
+    <button id="size-up" class="editor-btn" type="button" aria-label="Bigger controls">+</button>
+    <button id="layout-reset" class="editor-btn wide" type="button">reset</button>
+    <button id="layout-done" class="editor-btn wide primary" type="button">done</button>
+  </div>
+
+  <div id="rotate">Rotate your phone to landscape</div>
+  <script src="/assets/pad.js"></script>
+</body>
+</html>

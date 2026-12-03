@@ -1,0 +1,11 @@
+.venv/
+.pip-cache/
+.tmp/
+.ms-playwright/
+__pycache__/
+*.pyc
+build/
+dist/
+release/
+*.spec
+PocketPad.log
